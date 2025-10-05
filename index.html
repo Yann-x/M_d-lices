@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build-A-Box - Composez votre commande</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Savate:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .floating-cart {
+            transition: all 0.3s ease;
+        }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Header -->
+    <header class="bg-red-300 from-purple-600 to-blue-500 text-white shadow-lg  " style="position: static;" >
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-cheese"  style="color: white; font-size: 30px;"></i>
+                    <h1 class="text-3xl font-bold text-white" style="font-family: dancing script;">M_délices</h1>
+                </div>
+                <div class="relative">
+                    <button id="cartBtn" class="flex items-center space-x-1 bg-white text-purple-600 px-4 py-2 rounded-full font-semibold hover:bg-purple-100 transition">
+                        <i data-feather="shopping-cart"></i>
+                        <span id="cartCount">0</span>
+                    </button>
+                    <div id="cartDropdown" class="hidden absolute right-0 mt-2 w-72 bg-white rounded-lg shadow-xl z-10 p-4 border border-gray-200">
+                        <h3 class="font-bold text-gray-700 mb-2">Votre Panier</h3>
+                        <div id="cartItems" class="max-h-60 overflow-y-auto">
+                            <p class="text-gray-500 text-sm">Votre panier est vide</p>
+                        </div>
+                        <div class="border-t mt-3 pt-2">
+                            <p class="flex justify-between font-semibold">
+                                <span>Total:</span>
+                                <span id="cartTotal">0.00€</span>
+                            </p>
+                            <button id="checkoutBtn" class="w-full mt-3 bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition disabled:opacity-50" disabled>
+                                Valider la commande
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+     <!--bienvenue-->
+    <section class="py-20 bg-white"   id="acceuil">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 lg:pl-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-center text-black mb-6 text-red-400" style="font-family: dancing script;">M_Délices</h2>
+                    <p class="text-black font-bold mb-6">Succomber à une explosion de saveurs avec nos délices sucrées. Des crêpes légères, des pancakes mouelleux et bien plus! Un festin gourmand qui éveillera vos papilles à chaque bouchée. Venez vous regalez avec nous!!</p>
+                    <p class="text-black font-bold mb-6">Découvrer notre menu et composer votre commande en fonction de ce qui vous convient le mieux.</p>
+                </div>
+                <div class="lg:w-1/2 mb-12 lg:mb-0">
+                    <img src="./Recette des crêpes sucrées et salées sans matière grasse pour le repas et_ou le goûter 🥞.jpeg" class="rounded-lg shadow-xl w-full max-w-lg mx-auto floating">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-4 py-8">
+        <!-- Product Selection -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-6 text-red-400 text-center flex items-center">
+                <i data-feather="shopping-bag" class="mr-2"></i>
+                Nos Produits
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden transition duration-300">
+                    <img src="./hot-3972978_1280.jpg" alt="Produit 1" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-xl mb-2">10 Crêpes au Nutella</h3>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-red-400 text-xl " >2.500 CFA</span>
+                            <div class="flex items-center" style="margin-top: 5px;">
+                                <button class="decrement-btn bg-gray-200 px-2 rounded-l" data-id="1">-</button>
+                                <input type="number" min="0" value="0" class="quantity-input w-12 text-center border-t border-b border-gray-200" data-id="1" data-price="2000" data-name="Boîte Gourmande">
+                                <button class="increment-btn bg-gray-200 px-2 rounded-r" data-id="1">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden transition duration-300">
+                    <img src="./pancakes-4657443_1280.jpg" alt="Produit 2" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-xl mb-2">10 Crêpes natures</h3>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-red-400 text-xl text-center">2.000 CFA</span>
+                            <div class="flex items-center " style="margin-top: 5px;">
+                                <button class="decrement-btn bg-gray-200 px-2 rounded-l" data-id="2">-</button>
+                                <input type="number" min="0" value="0" class="quantity-input w-12 text-center border-t border-b border-gray-200" data-id="2" data-price="2000" data-name="Panier Bio">
+                                <button class="increment-btn bg-gray-200 px-2 rounded-r" data-id="2">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden transition duration-300">
+                    <img src="./blueberries-1867398_1280.jpg" alt="Produit 3" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-xl mb-2">10 Crêpes cerelac</h3>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-red-400 text-xl text-center">2.500 CFA</span>
+                            <div class="flex items-center" style="margin-top: 5px;">
+                                <button class="decrement-btn bg-gray-200 px-2 rounded-l" data-id="3">-</button>
+                                <input type="number" min="0" value="0" class="quantity-input w-12 text-center border-t border-b border-gray-200" data-id="3" data-price="2500" data-name="Kit Technologie">
+                                <button class="increment-btn bg-gray-200 px-2 rounded-r" data-id="3">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden transition duration-300">
+                    <img src="./Crêpes au jambon.jpg" alt="Produit 4" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-xl mb-2">5 Crêpes jambon fromage</h3>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-red-400 text-xl text-center">3.000 CFA</span>
+                            <div class="flex items-center" style="margin-top: 5px;">
+                                <button class="decrement-btn bg-gray-200 px-2 rounded-l" data-id="4">-</button>
+                                <input type="number" min="0" value="0" class="quantity-input w-12 text-center border-t border-b border-gray-200" data-id="4" data-price="3000" data-name="Box Créative">
+                                <button class="increment-btn bg-gray-200 px-2 rounded-r" data-id="4">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden transition duration-300">
+                    <img src="./Pinterest.jpg" alt="Produit 5" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-xl mb-2">5 crêpes fromage viande hachée</h3>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-red-400 text-xl text-center">2.500 CFA</span>
+                            <div class="flex items-center" style="margin-top: 5px;">
+                                <button class="decrement-btn bg-gray-200 px-2 rounded-l" data-id="5">-</button>
+                                <input type="number" min="0" value="0" class="quantity-input w-12 text-center border-t border-b border-gray-200" data-id="5" data-price="2500" data-name="Pack Bien-être">
+                                <button class="increment-btn bg-gray-200 px-2 rounded-r" data-id="5">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden transition duration-300">
+                    <img src="./hot-3972978_1280.jpg" alt="Produit 6" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="font-bold text-xl mb-2">10 Crêpes café au lait</h3>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-red-400 text-xl text-center">2.000 CFA</span>
+                            <div class="flex items-center" style="margin-top: 5px;">
+                                <button class="decrement-btn bg-gray-200 px-2 rounded-l" data-id="6">-</button>
+                                <input type="number" min="0" value="0" class="quantity-input w-12 text-center border-t border-b border-gray-200" data-id="6" data-price="2000" data-name="Kit Apprentissage">
+                                <button class="increment-btn bg-gray-200 px-2 rounded-r" data-id="6">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checkout Modal -->
+        <div id="checkoutModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 px-4">
+            <div class="bg-white rounded-xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">Finaliser la commande</h3>
+                        <button id="closeModalBtn" class="text-gray-500 hover:text-gray-700">
+                            <i data-feather="x"></i>
+                        </button>
+                    </div>
+
+                    <form id="checkoutForm" class="space-y-4">
+                        <h4 class="font-semibold text-gray-700 border-b pb-2">Informations personnelles</h4>
+                        
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nom complet</label>
+                            <input type="text" id="name" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="email" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        </div>
+
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
+                            <input type="tel" id="phone" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        </div>
+
+                        <h4 class="font-semibold text-gray-700 border-b pb-2 mt-6">Adresse de livraison</h4>
+
+                        
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="postal" class="block text-sm font-medium text-gray-700 mb-1">jour</label>
+                                <input type="date" id="postal" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            </div>
+                            <div>
+                                <label for="city" class="block text-sm font-medium text-gray-700 mb-1">Heure</label>
+                                <input type="time" id="city" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="country" class="block text-sm font-medium text-gray-700 mb-1">Pays</label>
+                            <select id="country" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                <option value="">Sélectionnez une commune</option>
+                                <option value="FR">Cocody</option>
+                                <option value="BE">Yopougon</option>
+                                <option value="CH">Adjamé</option>
+                                <option value="LU">Abidjan Sud(Marc,Koum,Treich,Port-b)</option>
+                                <option value="CA">Attécoubé, Anyama, Abobo</option>
+                            </select>
+                        </div>
+
+                         <div>
+                            <label for="address" class="block text-sm font-medium text-gray-700 mb-1">Quartier</label>
+                            <input type="text" id="address" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        </div>
+
+                        <h4 class="font-semibold text-gray-700 border-b pb-2 mt-6">Récapitulatif</h4>
+                        
+                        <div id="orderSummary" class="space-y-2 mb-4">
+                            <!-- Items will be added here dynamically -->
+                        </div>
+
+                        <div class="border-t pt-2">
+                            <p class="flex justify-between font-semibold">
+                                <span>Total:</span>
+                                <span id="modalTotal">0.00CFA</span>
+                            </p>
+                        </div>
+
+                        <button type="submit" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition font-semibold mt-4">
+                            Confirmer la commande
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confirmation Modal -->
+        <div id="confirmationModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 px-4">
+            <div class="bg-white rounded-xl shadow-2xl max-w-md w-full p-6">
+                <div class="text-center">
+                    <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100 mb-4">
+                        <i data-feather="check" class="text-green-600"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">Commande confirmée!</h3>
+                    <p class="text-sm text-gray-500 mb-6">Merci pour votre achat. Nous avons envoyé un email de confirmation avec les détails de votre commande.</p>
+                    <button id="closeConfirmationBtn" class="px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2">
+                        Retour à l'accueil
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 md:pl-12" data-aos="fade-left">
+                    <h2 class="text-3xl text-red-400 font-bold mb-6">À Propos de nous</h2>
+                    <p class="text-red-400 font-bold">LOCALITE: <span class="text-black ">Yopougon maroc</span></p>
+                    <p class="text-red-400 font-bold">CONTACTS: <span class="text-black "></span></p>
+                    <p class="text-red-400 font-bold">JOURS DE LIVRAISON: <span class="text-black ">Uniquement les week-ends</span></p>
+                    <p class="text-red-400 font-bold">PRIX DE LIVRAISON: <span class="text-black ">1.500 FRANCS CFA</span></p>
+                    <p class="text-red-400 font-bold">CONDITION DE LIVRAISON: <span class="text-black ">Les commandes et les paiements se font en avance durant la semaine.</span></p>
+                    <p class="text-red-400 font-bold">NUMERO DE PAIEMENT: <span class="text-black ">0797488243 (wave)</span></p>
+                    <div class="flex flex-wrap gap-4">
+                    </div>
+                </div>
+                <div class="md:w-1/2 mb-10 md:mb-0" style="margin-top: 30px;" data-aos="fade-right">
+                    <img src="./strawberries-395590_1280.jpg" alt="Photographer" class="rounded-lg shadow-xl w-full max-w-md mx-auto">
+                </div>
+                
+            </div>
+        </div>
+    </section> 
+
+    <footer class="bg-red-400 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                   <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-cheese"  style="color: white; font-size: 30px;"></i>
+                    <h1 class="text-3xl font-bold text-white" style="font-family: dancing script;">M_délices</h1>
+                </div>
+                    <p class="text-black mt-2">Créez votre boîte personnalisée en quelques clics</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="hover:text-purple-300 transition">
+                        <i data-feather="instagram"></i>
+                    </a>
+                    <a href="#" class="hover:text-purple-300 transition">
+                        <i data-feather="facebook"></i>
+                    </a>
+                    <a href="#" class="hover:text-purple-300 transition">
+                        <i data-feather="twitter"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-6 pt-6 text-sm text-black text-center">
+                <p>© 2025 M_délices. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+
+     
+    
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            feather.replace();
+            
+            let cart = {};
+            
+            // Cart toggle
+            const cartBtn = document.getElementById('cartBtn');
+            const cartDropdown = document.getElementById('cartDropdown');
+            
+            cartBtn.addEventListener('click', function() {
+                cartDropdown.classList.toggle('hidden');
+            });
+            
+            // Close cart when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!cartBtn.contains(event.target) && !cartDropdown.contains(event.target)) {
+                    cartDropdown.classList.add('hidden');
+                }
+            });
+            
+            // Quantity controls
+            document.querySelectorAll('.increment-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    const input = document.querySelector(`.quantity-input[data-id="${id}"]`);
+                    input.value = parseInt(input.value) + 1;
+                    updateCart(id, parseInt(input.value));
+                });
+            });
+            
+            document.querySelectorAll('.decrement-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    const input = document.querySelector(`.quantity-input[data-id="${id}"]`);
+                    if (parseInt(input.value) > 0) {
+                        input.value = parseInt(input.value) - 1;
+                        updateCart(id, parseInt(input.value));
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.quantity-input').forEach(input => {
+                input.addEventListener('change', function() {
+                    const id = this.getAttribute('data-id');
+                    const value = parseInt(this.value) >= 0 ? parseInt(this.value) : 0;
+                    this.value = value;
+                    updateCart(id, value);
+                });
+            });
+            
+            // Update cart function
+            function updateCart(id, quantity) {
+                const productName = document.querySelector(`.quantity-input[data-id="${id}"]`).getAttribute('data-name');
+                const productPrice = parseFloat(document.querySelector(`.quantity-input[data-id="${id}"]`).getAttribute('data-price'));
+                
+                if (quantity > 0) {
+                    cart[id] = {
+                        name: productName,
+                        price: productPrice,
+                        quantity: quantity
+                    };
+                } else {
+                    delete cart[id];
+                }
+                
+                renderCart();
+            }
+            
+            // Render cart
+            function renderCart() {
+                const cartItems = document.getElementById('cartItems');
+                const cartCount = document.getElementById('cartCount');
+                const cartTotal = document.getElementById('cartTotal');
+                const checkoutBtn = document.getElementById('checkoutBtn');
+                
+                let total = 0;
+                let count = 0;
+                let itemsHtml = '';
+                
+                for (const id in cart) {
+                    const item = cart[id];
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    count += item.quantity;
+                    
+                    itemsHtml += `
+                        <div class="flex justify-between py-2 border-b border-gray-100">
+                            <div class="flex-1 truncate">
+                                <p class="text-sm font-medium truncate">${item.name}</p>
+                                <p class="text-xs text-gray-500">${item.price.toFixed(2)}CFA × ${item.quantity}</p>
+                            </div>
+                            <p class="text-sm font-semibold">${itemTotal.toFixed(2)}CFA</p>
+                        </div>
+                    `;
+                }
+                
+                if (count === 0) {
+                    itemsHtml = '<p class="text-gray-500 text-sm">Votre panier est vide</p>';
+                    checkoutBtn.disabled = true;
+                } else {
+                    checkoutBtn.disabled = false;
+                }
+                
+                cartItems.innerHTML = itemsHtml;
+                cartCount.textContent = count;
+                cartTotal.textContent = total.toFixed(2) + 'CFA';
+            }
+            
+            // Checkout
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            const checkoutModal = document.getElementById('checkoutModal');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const closeConfirmationBtn = document.getElementById('closeConfirmationBtn');
+            const confirmationModal = document.getElementById('confirmationModal');
+            const orderSummary = document.getElementById('orderSummary');
+            const modalTotal = document.getElementById('modalTotal');
+            const checkoutForm = document.getElementById('checkoutForm');
+            
+            checkoutBtn.addEventListener('click', function() {
+                // Update order summary
+                let summaryHtml = '';
+                let total = 0;
+                
+                for (const id in cart) {
+                    const item = cart[id];
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    
+                    summaryHtml += `
+                        <div class="flex justify-between">
+                            <p class="text-sm">${item.name} × ${item.quantity}</p>
+                            <p class="text-sm font-medium">${itemTotal.toFixed(2)}CFA</p>
+                        </div>
+                    `;
+                }
+                
+                orderSummary.innerHTML = summaryHtml;
+                modalTotal.textContent = total.toFixed(2) + 'CFA';
+                
+                // Show modal
+                checkoutModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            closeModalBtn.addEventListener('click', function() {
+                checkoutModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            });
+            
+            closeConfirmationBtn.addEventListener('click', function() {
+                confirmationModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+                // Reset cart
+                cart = {};
+                renderCart();
+                document.querySelectorAll('.quantity-input').forEach(input => {
+                    input.value = 0;
+                });
+            });
+            
+            checkoutForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                checkoutModal.classList.add('hidden');
+                confirmationModal.classList.remove('hidden');
+                
+                // Here you would typically send the form data and cart to your server
+                console.log('Form submitted:', {
+                    customerInfo: {
+                        name: document.getElementById('name').value,
+                        email: document.getElementById('email').value,
+                        phone: document.getElementById('phone').value,
+                        address: document.getElementById('address').value,
+                        postal: document.getElementById('postal').value,
+                        city: document.getElementById('city').value,
+                        country: document.getElementById('country').value
+                    },
+                    order: cart,
+                    total: modalTotal.textContent
+                });
+            });
+        });
+    </script>
+</body>
+</html>
